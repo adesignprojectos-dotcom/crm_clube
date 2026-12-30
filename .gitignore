@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Build output
+build/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+.dev-server.stdout.log
+.dev-server.stderr.log
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# AI tooling workspaces (local-only)
+.aistudio/
+.devin/
+
+# Local backups & temp scripts
+*.bak
+*.backup-*
+scripts/tmp-*
+
+# Windows artifact
+nul

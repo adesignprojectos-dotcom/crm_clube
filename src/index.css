@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --sci-white: #ffffff;
+    --sci-orange: #f96326;
+    --sci-navy: #172b4d;
+    --sci-bg-secondary: #f7f8fa;
+    --sci-text: #252a34;
+    --sci-border: #e8ebef;
+  }
+
+  body {
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #ffffff;
+    color: #252a34;
+    line-height: 1.5;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-num {
+    font-family: "JetBrains Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes save-feedback-pop {
+  0% { opacity: 0; transform: scale(0.55) rotate(-12deg); }
+  70% { opacity: 1; transform: scale(1.12) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.save-feedback-pop {
+  animation: save-feedback-pop 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .save-feedback-pop {
+    animation: none;
+  }
+}
+.partner-report-print-only {
+  display: none;
+}
+
+@page {
+  margin: 14mm;
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  .partner-report-print,
+  .partner-report-print * {
+    visibility: visible !important;
+  }
+
+  .partner-report-print {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .partner-report-print-only {
+    display: block !important;
+  }
+
+  .partner-report-print table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  .partner-report-print th,
+  .partner-report-print td {
+    border: 1px solid #d7dce3;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .partner-report-print thead th {
+    background: #f1f4f8 !important;
+    color: #172b4d !important;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .partner-report-no-print {
+    display: none !important;
+  }
+}

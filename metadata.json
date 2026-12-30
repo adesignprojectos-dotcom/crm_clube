@@ -1,0 +1,6 @@
+{
+  "name": "SCI — CRM Comercial Inteligente",
+  "description": "Plataforma modular de gestão e inteligência comercial para prospecção estratégica, pontuação de leads, funis de vendas, propostas e análise de mercado.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

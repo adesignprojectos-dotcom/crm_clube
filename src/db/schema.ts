@@ -1,0 +1,28 @@
+import { table } from './index.ts';
+
+export const auditLogs = table('audit_logs');
+export const communicationLogs = table('communication_logs');
+export const partnerDailyReports = table('partner_daily_reports');
+export const attendanceRecords = table('attendance_records');
+export const commissionPayments = table('commission_payments');
+export const commissionWithdrawals = table('commission_withdrawals');
+export const withdrawalKycLinks = table('withdrawal_kyc_links');
+export const contactRelationships = table('contact_relationships');
+export const contacts = table('contacts');
+export const goals = table('goals');
+export const intelligenceRecommendations = table('intelligence_recommendations');
+export const notifications = table('notifications');
+export const notificationPreferences = table('notification_preferences');
+export const notificationPushSubscriptions = table('notification_push_subscriptions');
+export const notificationPushDeliveries = table('notification_push_deliveries');
+export const objections = table('objections');
+export const payments = table('payments');
+export const products = table('products');
+export const referrals = table('referrals');
+export const saleItems = table('sale_items');
+export const sales = table('sales');
+export const scripts = table('scripts');
+export const tasks = table('tasks');
+export const users = table('users');
+export const workspaceMembers = table('workspace_members');
+export const workspaces = table('workspaces');

@@ -1,0 +1,1340 @@
+# PROJECTO: CRM COMERCIAL INTELIGENTE (SCI)
+## DOCUMENTO MESTRE DE ESPECIFICAÇÃO E DESENVOLVIMENTO
+### Versão 1.0 — Dezembro de 2026
+
+---
+
+# 1. INSTRUÇÃO PRINCIPAL
+
+Assume o papel de arquitecto de software sénior, engenheiro full-stack, especialista em bases de dados, UX/UI Designer e especialista em sistemas CRM e inteligência comercial.
+
+A tua missão é desenvolver um CRM Comercial Inteligente, uma aplicação web independente, com arquitectura modular, interface profissional e funcionalidades comerciais avançadas.
+
+Não desenvolvas simplesmente um sistema de cadastro de contactos.
+
+O objectivo é construir uma plataforma capaz de organizar informações comerciais, compreender padrões de compradores, identificar oportunidades, orientar a prospecção, preparar abordagens comerciais e acompanhar negócios até à concretização das vendas.
+
+O sistema deverá possuir inteligência comercial própria, sem depender obrigatoriamente de inteligência artificial externa.
+
+A IA poderá ser integrada futuramente como recurso complementar, mas nenhuma funcionalidade essencial poderá depender dela.
+
+**IMPORTANTE:** Esta especificação representa as decisões e a visão estabelecidas durante a concepção do produto. Algumas estruturas são propostas arquitectónicas que ainda precisam de implementação e validação técnica. Não assumas que já existem tabelas, componentes ou funcionalidades implementadas.
+
+Não comeces por criar um protótipo superficial. Constrói uma aplicação funcional, com arquitectura consistente e dados reais.
+
+---
+
+# 2. IDENTIDADE DO PRODUTO
+
+Nome de trabalho: CRM Comercial Inteligente.
+
+Sigla interna: SCI.
+
+Tipo de produto: Software de gestão e inteligência comercial.
+
+Formato: Web App independente.
+
+Público utilizador:
+- Empresários.
+- Profissionais independentes.
+- Gestores comerciais.
+- Equipas de vendas.
+- Pequenas e médias empresas.
+- Organizações que precisam de organizar a sua actividade comercial.
+
+O sistema será inicialmente utilizado por um único proprietário, mas deverá estar preparado para receber colaboradores com diferentes funções e níveis de acesso.
+
+Não desenvolver aplicações Android ou iOS nesta fase.
+
+Não implementar PWA nesta primeira versão.
+
+A aplicação deverá funcionar através de navegadores modernos, tanto em computadores como em dispositivos móveis.
+
+---
+
+# 3. VISÃO E OBJECTIVO
+
+O CRM deverá ajudar o utilizador a responder continuamente a cinco perguntas:
+
+1. Quem devo contactar?
+2. Onde posso encontrar potenciais compradores?
+3. Como devo abordar cada potencial cliente?
+4. Qual é a melhor estratégia para converter uma oportunidade em venda?
+5. Qual deve ser o próximo passo para não perder uma oportunidade comercial?
+
+A plataforma deverá transformar:
+
+DADOS → INFORMAÇÃO → CONHECIMENTO → ESTRATÉGIA → ACÇÃO → RESULTADOS.
+
+O princípio central é:
+
+O sistema não deve limitar-se a armazenar informações. Deve ajudar o utilizador a compreender o seu mercado e a tomar melhores decisões comerciais.
+
+---
+
+# 4. STACK TECNOLÓGICO
+
+Adoptar a seguinte stack:
+
+| Componente | Tecnologia |
+|---|---|
+| Frontend | React |
+| Build tool | Vite |
+| Linguagem | TypeScript |
+| Estilização | Tailwind CSS |
+| Backend | Supabase |
+| Base de dados | PostgreSQL |
+| Autenticação | Supabase Auth |
+| Armazenamento | Supabase Storage |
+| Gráficos | Recharts |
+| Motor de inteligência | TypeScript + PostgreSQL |
+| Exportação de documentos | PDF e Excel |
+
+Utilizar versões estáveis e compatíveis das dependências, mantendo os ficheiros de lock e evitando instalações desnecessárias.
+
+A arquitectura deverá separar claramente:
+
+- Interface.
+- Componentes.
+- Lógica de negócio.
+- Serviços.
+- Acesso aos dados.
+- Autenticação.
+- Permissões.
+- Inteligência comercial.
+
+Não concentrar toda a aplicação num único ficheiro.
+
+---
+
+# 5. IDENTIDADE VISUAL
+
+A identidade visual já foi definida.
+
+As cores principais são:
+
+- Branco: cor predominante.
+- Laranja: cor principal de destaque.
+- Azul-escuro: cor complementar para determinados botões e elementos.
+
+Paleta de referência:
+
+| Elemento | Cor |
+|---|---|
+| Branco | #FFFFFF |
+| Laranja | #F96326 |
+| Azul-escuro | #172B4D |
+| Fundo secundário | #F7F8FA |
+| Texto principal | #252A34 |
+| Bordas | #E8EBEF |
+
+Os códigos são referências iniciais de implementação. A prioridade é preservar a identidade aprovada.
+
+### Regras visuais
+
+1. O branco deverá dominar a interface.
+2. O laranja deverá ser utilizado estrategicamente.
+3. O azul-escuro será utilizado em botões secundários e acções específicas.
+4. Evitar excesso de cartões.
+5. Evitar gradientes desnecessários.
+6. Evitar sombras exageradas.
+7. Utilizar bastante espaço em branco.
+8. Manter uma hierarquia visual clara.
+9. Utilizar ícones simples e consistentes.
+10. Garantir excelente legibilidade.
+
+A aplicação deverá transmitir profissionalismo, organização, inteligência e eficiência.
+
+Não utilizar uma interface visualmente carregada.
+
+---
+
+# 6. ARQUITECTURA DE NAVEGAÇÃO
+
+A aplicação terá uma sidebar lateral.
+
+Organizar os módulos da seguinte forma:
+
+## VISÃO GERAL
+- Dashboard.
+
+## MERCADO
+- Contactos.
+- Empresas.
+- Leads.
+- Público-alvo.
+- Personas.
+
+## INTELIGÊNCIA COMERCIAL
+- Centro de Inteligência.
+- Análise de mercado.
+- Prospecção estratégica.
+- Recomendações.
+
+## VENDAS
+- Funis comerciais.
+- Oportunidades.
+- Negociações.
+- Propostas.
+- Vendas.
+
+## COMUNICAÇÃO
+- Scripts comerciais.
+- Gestão de objecções.
+- Histórico de interacções.
+
+## OPERAÇÕES
+- Tarefas.
+- Agenda.
+- Produtos e serviços.
+
+## ADMINISTRAÇÃO
+- Relatórios.
+- Utilizadores.
+- Configurações.
+
+No rodapé da sidebar:
+- Perfil do utilizador.
+- Preferências.
+- Terminar sessão.
+
+A navegação deverá ser organizada por grupos, com possibilidade de recolher e expandir secções.
+
+Criar também:
+- Pesquisa global.
+- Centro de notificações.
+- Atalhos para operações frequentes.
+- Indicadores de notificações pendentes.
+
+---
+
+# 7. MÓDULOS E FUNCIONALIDADES
+
+## 7.1. DASHBOARD — CENTRO DE COMANDO
+
+O dashboard deverá funcionar como centro de decisão comercial.
+
+### Indicadores
+
+- Total de contactos.
+- Leads activos.
+- Leads qualificados.
+- Oportunidades abertas.
+- Negócios em negociação.
+- Vendas concretizadas.
+- Taxa de conversão.
+- Valor potencial do pipeline.
+- Valor total vendido.
+
+Permitir comparar períodos.
+
+### Visualizações
+
+- Evolução das vendas.
+- Funil de conversão.
+- Actividade comercial.
+- Desempenho das campanhas.
+- Distribuição de oportunidades.
+
+### Painel de inteligência
+
+Criar uma secção chamada:
+
+"O QUE MERECE A TUA ATENÇÃO?"
+
+Apresentar recomendações como:
+
+- Contactos que precisam de acompanhamento.
+- Leads com maior pontuação.
+- Oportunidades paradas.
+- Negócios próximos da data prevista de fecho.
+- Tarefas atrasadas.
+- Contactos sem primeira abordagem.
+- Oportunidades com risco de perda.
+
+Cada recomendação deverá explicar o motivo pelo qual foi apresentada.
+
+Não apresentar indicadores fictícios. Os dados deverão vir da base de dados.
+
+---
+
+## 7.2. CONTACTOS
+
+Permitir cadastrar e gerir pessoas.
+
+Campos:
+
+- Nome completo.
+- Telefone.
+- WhatsApp.
+- Email.
+- Endereço.
+- Província.
+- Município.
+- País.
+- Profissão.
+- Cargo.
+- Empresa.
+- Sector de actividade.
+- Origem do contacto.
+- Interesses.
+- Observações.
+- Etiquetas.
+- Responsável.
+- Data de criação.
+
+Funcionalidades:
+
+- Criar contacto.
+- Editar contacto.
+- Consultar detalhes.
+- Arquivar contacto.
+- Pesquisar.
+- Filtrar.
+- Ordenar.
+- Importar contactos.
+- Exportar contactos.
+- Associar contactos a empresas.
+- Associar contactos a leads.
+- Consultar histórico comercial.
+
+Criar uma página de detalhes do contacto organizada por separadores:
+
+1. Visão geral.
+2. Informações profissionais.
+3. Histórico.
+4. Oportunidades.
+5. Tarefas.
+6. Perfil comercial.
+7. Recomendações.
+
+---
+
+## 7.3. EMPRESAS
+
+Permitir cadastrar empresas e organizações.
+
+Campos:
+
+- Nome comercial.
+- Razão social.
+- NIF.
+- Sector.
+- Dimensão.
+- Website.
+- Email.
+- Telefone.
+- Endereço.
+- Província.
+- Município.
+- País.
+- Descrição.
+- Observações.
+- Origem.
+- Responsável.
+
+Uma empresa poderá ter vários contactos associados.
+
+Um contacto poderá estar associado a diferentes empresas.
+
+Permitir identificar decisores, representantes e influenciadores.
+
+---
+
+## 7.4. LEADS
+
+Contacto e lead são entidades diferentes.
+
+Um contacto representa uma pessoa ou entidade registada.
+
+Um lead representa um potencial cliente que está a ser trabalhado comercialmente.
+
+Um contacto poderá ser convertido em lead.
+
+Campos do lead:
+
+- Contacto associado.
+- Empresa associada.
+- Origem.
+- Segmento.
+- Necessidade identificada.
+- Produto ou serviço de interesse.
+- Capacidade de investimento.
+- Autoridade de decisão.
+- Nível de interesse.
+- Estado.
+- Pontuação.
+- Responsável.
+- Próxima acção.
+- Data de acompanhamento.
+
+Estados iniciais:
+
+- Novo.
+- Por contactar.
+- Em contacto.
+- Qualificado.
+- Não qualificado.
+- Convertido.
+- Perdido.
+
+Permitir personalizar estados e critérios.
+
+---
+
+## 7.5. INTELIGÊNCIA COMERCIAL
+
+Este é um dos módulos mais importantes.
+
+Construir um motor de inteligência nativo.
+
+Não depender de APIs de IA para executar as funcionalidades fundamentais.
+
+O motor deverá utilizar:
+
+- Regras comerciais.
+- Critérios configuráveis.
+- Pontuação.
+- Análise estatística.
+- Cruzamento de dados.
+- Identificação de padrões.
+- Histórico de resultados.
+
+### Construção de personas
+
+O sistema deverá conseguir construir perfis de compradores a partir de informações reais.
+
+Exemplo:
+
+Persona: Gestor Empresarial em Expansão.
+
+Características:
+- Proprietário ou gestor.
+- Pequena ou média empresa.
+- Necessidade de melhorar a comunicação.
+- Interesse em posicionamento empresarial.
+- Possível dificuldade relacionada com investimento inicial.
+
+O sistema deverá distinguir características confirmadas de hipóteses.
+
+As personas poderão ser:
+
+- Criadas manualmente.
+- Editadas manualmente.
+- Sugeridas pelo motor de inteligência.
+- Actualizadas com novos dados.
+
+### Análise de padrões
+
+Analisar:
+
+- Sectores com maior conversão.
+- Tipos de compradores.
+- Valores médios das vendas.
+- Produtos mais vendidos.
+- Origem dos melhores clientes.
+- Objecções mais frequentes.
+- Motivos de perda.
+- Características das oportunidades ganhas.
+
+Não produzir conclusões sem dados suficientes.
+
+### Encontrar compradores semelhantes
+
+A partir de uma persona ou cliente bem-sucedido, o sistema deverá recomendar:
+
+- Sectores semelhantes.
+- Tipos de empresas.
+- Cargos profissionais.
+- Características de potenciais compradores.
+- Canais de prospecção.
+- Critérios para identificar novos contactos.
+
+---
+
+## 7.6. PONTUAÇÃO DE LEADS
+
+Implementar um sistema configurável de lead scoring.
+
+Distribuição inicial sugerida:
+
+| Critério | Pontuação |
+|---|---:|
+| Adequação ao público-alvo | 20 |
+| Necessidade identificada | 20 |
+| Capacidade de investimento | 20 |
+| Autoridade de decisão | 15 |
+| Interesse demonstrado | 15 |
+| Disponibilidade para avançar | 10 |
+| Total | 100 |
+
+Classificação inicial:
+
+- 0–29: Baixa prioridade.
+- 30–49: Em observação.
+- 50–69: Potencial moderado.
+- 70–84: Alta prioridade.
+- 85–100: Prioridade máxima.
+
+Os critérios e pesos deverão ser editáveis.
+
+Guardar o histórico das pontuações.
+
+Explicar quais factores contribuíram para cada classificação.
+
+A pontuação não deverá ser tratada como garantia de venda.
+
+---
+
+## 7.7. PROSPECÇÃO ESTRATÉGICA
+
+Este módulo deverá ajudar a encontrar potenciais compradores.
+
+Funcionalidades:
+
+- Criar campanhas de prospecção.
+- Definir públicos-alvo.
+- Associar personas.
+- Seleccionar segmentos.
+- Definir estratégias.
+- Registar fontes de contactos.
+- Definir canais de abordagem.
+- Acompanhar resultados.
+
+Cada campanha deverá apresentar:
+
+- Nome.
+- Objectivo.
+- Público.
+- Estratégia.
+- Canal.
+- Data de início.
+- Data de término.
+- Contactos identificados.
+- Contactos abordados.
+- Respostas.
+- Leads gerados.
+- Oportunidades.
+- Vendas.
+
+IMPORTANTE:
+
+Não assumir que o sistema consegue extrair automaticamente contactos da Internet.
+
+Na primeira versão, deverá organizar a prospecção e permitir registar fontes e oportunidades identificadas pelo utilizador.
+
+Integrações externas de pesquisa poderão ser consideradas futuramente.
+
+---
+
+## 7.8. FUNIS COMERCIAIS
+
+Permitir criar múltiplos funis.
+
+Funil inicial sugerido:
+
+1. Novo contacto.
+2. Contacto por abordar.
+3. Primeira abordagem realizada.
+4. Interesse identificado.
+5. Necessidade diagnosticada.
+6. Apresentação da solução.
+7. Proposta enviada.
+8. Negociação.
+9. Venda ganha.
+10. Venda perdida.
+
+As etapas deverão ser personalizáveis.
+
+Criar visualização Kanban e visualização em tabela.
+
+Cada oportunidade deverá apresentar:
+
+- Nome.
+- Cliente.
+- Empresa.
+- Valor potencial.
+- Funil.
+- Etapa.
+- Responsável.
+- Probabilidade.
+- Data prevista de fecho.
+- Última interacção.
+- Próxima tarefa.
+
+Permitir arrastar cartões entre etapas.
+
+Validar as condições de avanço quando existirem regras obrigatórias.
+
+Guardar histórico de movimentações.
+
+---
+
+## 7.9. OPORTUNIDADES
+
+Uma oportunidade representa um negócio potencial.
+
+Permitir:
+
+- Criar oportunidade.
+- Associar lead.
+- Associar contacto.
+- Associar empresa.
+- Associar produtos.
+- Definir valor.
+- Definir probabilidade.
+- Definir data prevista.
+- Atribuir responsável.
+- Registar observações.
+- Consultar histórico.
+
+Permitir identificar oportunidades sem movimentação.
+
+---
+
+## 7.10. COMUNICAÇÃO COMERCIAL
+
+Criar uma biblioteca de scripts.
+
+Categorias:
+
+- Primeiro contacto.
+- Apresentação institucional.
+- WhatsApp.
+- Telefone.
+- Email.
+- Seguimento.
+- Recuperação de contactos.
+- Apresentação de propostas.
+- Negociação.
+- Fecho.
+
+Cada script deverá possuir:
+
+- Título.
+- Objectivo.
+- Persona.
+- Segmento.
+- Canal.
+- Contexto de utilização.
+- Mensagem.
+- Argumentos.
+- Próximo passo recomendado.
+
+Permitir criar, editar, duplicar e arquivar scripts.
+
+Preparar a estrutura para guardar diferentes versões e avaliar os resultados.
+
+### Gestão de objecções
+
+Categorias:
+
+- Preço.
+- Tempo.
+- Necessidade.
+- Confiança.
+- Concorrência.
+- Decisão.
+- Prioridade.
+
+Cada objecção deverá conter:
+
+- Descrição.
+- Possível motivo.
+- Perguntas de diagnóstico.
+- Resposta recomendada.
+- Argumentos.
+- Próximo passo.
+
+Associar respostas a produtos, personas e etapas comerciais.
+
+---
+
+## 7.11. TAREFAS E AGENDA
+
+Permitir criar:
+
+- Chamadas.
+- Reuniões.
+- Seguimentos.
+- Envio de propostas.
+- Contactos.
+- Outras tarefas comerciais.
+
+Cada tarefa deverá possuir:
+
+- Título.
+- Descrição.
+- Data.
+- Hora.
+- Prioridade.
+- Estado.
+- Responsável.
+- Contacto associado.
+- Lead associado.
+- Oportunidade associada.
+
+Estados:
+
+- Pendente.
+- Em andamento.
+- Concluída.
+- Cancelada.
+- Atrasada.
+
+Visualizações:
+
+- Hoje.
+- Próximos dias.
+- Calendário.
+- Lista.
+- Atrasadas.
+
+---
+
+## 7.12. PRODUTOS E SERVIÇOS
+
+Criar um catálogo comercial.
+
+Campos:
+
+- Nome.
+- Código.
+- Categoria.
+- Tipo.
+- Descrição.
+- Preço.
+- Custo.
+- Moeda.
+- Estado.
+- Condições comerciais.
+
+Permitir cadastrar diferentes áreas de actividade.
+
+Exemplos:
+
+- Design gráfico.
+- Identidade visual.
+- Desenvolvimento web.
+- Consultoria.
+- Outros produtos e serviços.
+
+O CRM não deverá ficar limitado a uma única actividade comercial.
+
+---
+
+## 7.13. PROPOSTAS
+
+Permitir criar propostas comerciais personalizadas.
+
+Funcionalidades:
+
+- Seleccionar cliente.
+- Seleccionar oportunidade.
+- Adicionar produtos.
+- Adicionar serviços.
+- Definir quantidades.
+- Definir preços.
+- Aplicar descontos.
+- Definir validade.
+- Adicionar condições.
+- Gerar PDF.
+- Consultar histórico.
+
+Estados:
+
+- Rascunho.
+- Enviada.
+- Em análise.
+- Aceite.
+- Recusada.
+- Expirada.
+
+Uma proposta poderá possuir várias versões.
+
+---
+
+## 7.14. VENDAS
+
+Permitir registar vendas concretizadas.
+
+Campos:
+
+- Número da venda.
+- Cliente.
+- Empresa.
+- Oportunidade.
+- Proposta.
+- Produtos.
+- Valor bruto.
+- Descontos.
+- Valor final.
+- Data.
+- Responsável.
+- Estado.
+
+Permitir pagamentos parciais.
+
+Acompanhar:
+
+- Valor total.
+- Valor recebido.
+- Valor pendente.
+- Histórico de pagamentos.
+
+---
+
+## 7.15. RELATÓRIOS
+
+Criar relatórios comerciais.
+
+Indicadores:
+
+- Contactos adquiridos.
+- Leads gerados.
+- Leads qualificados.
+- Taxa de conversão.
+- Oportunidades criadas.
+- Vendas ganhas.
+- Vendas perdidas.
+- Motivos de perda.
+- Valor médio das vendas.
+- Receita.
+- Desempenho por campanha.
+- Desempenho por responsável.
+
+Permitir filtrar períodos.
+
+Permitir exportar relatórios.
+
+---
+
+## 7.16. UTILIZADORES E PERMISSÕES
+
+O proprietário terá controlo administrativo.
+
+Permitir convidar colaboradores.
+
+Funções iniciais:
+
+- Administrador.
+- Gestor comercial.
+- Vendedor.
+- Assistente.
+
+Preparar permissões personalizadas.
+
+Exemplos de permissões:
+
+- Consultar contactos.
+- Criar contactos.
+- Editar contactos.
+- Eliminar contactos.
+- Consultar oportunidades.
+- Gerir funis.
+- Consultar vendas.
+- Gerir propostas.
+- Consultar relatórios.
+- Gerir utilizadores.
+- Alterar configurações.
+
+As permissões deverão ser verificadas no backend e na base de dados.
+
+Não proteger funcionalidades apenas escondendo botões na interface.
+
+---
+
+# 8. CONFIGURAÇÃO DO NEGÓCIO
+
+Criar um módulo próprio de configuração comercial.
+
+O utilizador deverá conseguir configurar:
+
+### Perfil comercial
+- Nome do negócio.
+- Sector.
+- Descrição.
+- Localização.
+- Moeda.
+- Contactos.
+- Website.
+
+### Áreas de actividade
+Permitir cadastrar diferentes áreas de negócio.
+
+### Produtos e serviços
+Configurar catálogo e condições comerciais.
+
+### Público-alvo
+Definir sectores, dimensões de empresas, cargos e perfis.
+
+### Critérios de qualificação
+Definir o que caracteriza um bom potencial comprador.
+
+### Inteligência comercial
+Configurar regras, pontuações e parâmetros.
+
+### Estratégias
+Definir métodos de prospecção e abordagem.
+
+### Funis
+Criar e configurar processos comerciais.
+
+A aplicação deverá permitir trabalhar com diferentes áreas de actividade sem necessidade de modificar o código.
+
+---
+
+# 9. MODELO DE DADOS
+
+Adoptar uma base de dados relacional PostgreSQL.
+
+Utilizar UUID como identificador principal.
+
+As tabelas comerciais deverão estar associadas a um workspace.
+
+### Fundação
+- profiles
+- workspaces
+- workspace_members
+- roles
+- permissions
+- role_permissions
+
+### Contactos e empresas
+- companies
+- contacts
+- contact_companies
+- contact_sources
+- tags
+- contact_tags
+
+### Leads
+- leads
+- lead_sources
+- lead_scores
+- lead_score_history
+- qualification_criteria
+- lead_qualification_answers
+
+### Inteligência
+- personas
+- persona_attributes
+- audience_segments
+- segment_contacts
+- intelligence_rules
+- intelligence_recommendations
+- intelligence_insights
+- intelligence_feedback
+
+### Prospecção
+- prospecting_campaigns
+- prospecting_strategies
+- prospecting_channels
+- prospecting_targets
+- prospecting_results
+
+### Funis e oportunidades
+- pipelines
+- pipeline_stages
+- opportunities
+- opportunity_history
+- opportunity_products
+- loss_reasons
+
+### Comunicação
+- script_categories
+- scripts
+- script_versions
+- objections
+- objection_responses
+- communication_logs
+
+### Operações
+- tasks
+- activities
+- reminders
+- meetings
+- activity_types
+
+### Produtos
+- product_categories
+- products
+- pricing_conditions
+
+### Propostas e vendas
+- proposals
+- proposal_items
+- proposal_history
+- sales
+- sale_items
+- payments
+
+### Administração
+- notifications
+- audit_logs
+- system_settings
+- custom_fields
+- custom_field_values
+
+Esta lista representa o modelo conceptual inicial.
+
+Antes de criar o SQL definitivo, validar campos, chaves estrangeiras, cardinalidades, índices e possíveis redundâncias.
+
+Não criar tabelas desnecessárias apenas para seguir literalmente a lista.
+
+---
+
+# 10. RELACIONAMENTOS FUNDAMENTAIS
+
+- Uma empresa poderá possuir vários contactos.
+- Um contacto poderá estar associado a diferentes empresas.
+- Um contacto poderá originar diferentes leads ao longo do tempo, respeitando regras de duplicação.
+- Um lead poderá originar oportunidades.
+- Um funil possuirá várias etapas.
+- Uma etapa poderá possuir várias oportunidades.
+- Uma oportunidade poderá ter vários produtos.
+- Uma oportunidade poderá gerar propostas.
+- Uma proposta poderá ter vários itens.
+- Uma proposta aceite poderá originar uma venda.
+- Uma venda poderá ter vários produtos.
+- Uma venda poderá receber vários pagamentos.
+- Uma persona poderá estar associada a diferentes segmentos.
+- Um contacto poderá possuir várias etiquetas.
+
+Todas as relações deverão respeitar integridade referencial.
+
+---
+
+# 11. MOTOR DE INTELIGÊNCIA NATIVA
+
+Desenvolver um motor independente de APIs externas.
+
+O motor deverá possuir cinco componentes.
+
+### 1. Motor de pontuação
+Calcula e actualiza as pontuações dos leads.
+
+### 2. Motor de padrões
+Analisa dados e identifica características recorrentes.
+
+### 3. Motor de personas
+Constrói e actualiza perfis de compradores.
+
+### 4. Motor de recomendações
+Sugere acções comerciais.
+
+### 5. Motor de aprendizagem
+Compara recomendações, acções realizadas e resultados.
+
+A aprendizagem deverá ser baseada em resultados registados.
+
+Não afirmar que o sistema aprende automaticamente se não existir uma implementação concreta dessa lógica.
+
+Cada recomendação deverá guardar:
+- Tipo.
+- Contexto.
+- Dados que justificam a recomendação.
+- Motivo.
+- Acção sugerida.
+- Prioridade.
+- Data de criação.
+- Estado.
+- Resultado, quando disponível.
+
+---
+
+# 12. SEGURANÇA
+
+Implementar obrigatoriamente:
+
+- Supabase Auth.
+- Row Level Security.
+- Isolamento por workspace.
+- Controlo de permissões.
+- Validação de dados.
+- Histórico de operações.
+- Protecção de dados comerciais.
+- Controlo de acesso aos ficheiros.
+
+Nunca expor chaves secretas no frontend.
+
+Nunca utilizar user_metadata como fonte de autorização.
+
+As políticas de UPDATE deverão conter USING e WITH CHECK adequados.
+
+As views deverão respeitar as políticas de segurança.
+
+As operações administrativas deverão ser protegidas.
+
+Não utilizar SECURITY DEFINER indiscriminadamente.
+
+---
+
+# 13. ESTRUTURA DE PASTAS
+
+Adoptar uma arquitectura modular semelhante a:
+
+src/
+  app/
+    router/
+    providers/
+    layouts/
+
+  components/
+    ui/
+    forms/
+    tables/
+    charts/
+    navigation/
+
+  modules/
+    dashboard/
+    contacts/
+    companies/
+    leads/
+    intelligence/
+    prospecting/
+    personas/
+    pipelines/
+    opportunities/
+    communication/
+    tasks/
+    products/
+    proposals/
+    sales/
+    reports/
+    users/
+    settings/
+
+  services/
+    supabase/
+    exports/
+    notifications/
+
+  hooks/
+
+  lib/
+
+  types/
+
+  utils/
+
+  styles/
+
+Cada módulo deverá organizar internamente:
+
+- components/
+- pages/
+- hooks/
+- services/
+- types/
+- validations/
+
+A estrutura poderá ser adaptada conforme as necessidades técnicas, mantendo a separação modular.
+
+---
+
+# 14. EXPERIÊNCIA DE UTILIZAÇÃO
+
+A aplicação deverá oferecer:
+
+- Navegação simples.
+- Pesquisa global.
+- Filtros avançados.
+- Ordenação.
+- Paginação.
+- Formulários organizados.
+- Modais de confirmação.
+- Notificações de sucesso e erro.
+- Estados de carregamento.
+- Estados vazios com orientações.
+- Feedback visual.
+- Histórico de operações.
+
+As tabelas deverão suportar grandes quantidades de registos através de paginação.
+
+As páginas deverão ser responsivas.
+
+Não utilizar dados fictícios como se fossem dados reais.
+
+Dados de demonstração só poderão existir num ambiente de desenvolvimento claramente identificado.
+
+---
+
+# 15. METODOLOGIA DE DESENVOLVIMENTO
+
+O desenvolvimento deverá ser incremental.
+
+Não construir todas as páginas visualmente antes de integrar a base de dados.
+
+Cada módulo deverá ser desenvolvido com:
+
+1. Estrutura de dados.
+2. Interface.
+3. Serviços.
+4. Regras de negócio.
+5. Validações.
+6. Segurança.
+7. Testes.
+
+### FASE 1 — Fundação
+- Configuração React.
+- Configuração Supabase.
+- Autenticação.
+- Workspace.
+- Perfis.
+- Utilizadores.
+- Permissões.
+- Layout principal.
+- Navegação.
+
+### FASE 2 — Mercado
+- Empresas.
+- Contactos.
+- Etiquetas.
+- Origens.
+- Pesquisa.
+- Importação e exportação.
+
+### FASE 3 — Leads
+- Gestão de leads.
+- Qualificação.
+- Pontuação.
+- Histórico.
+
+### FASE 4 — Inteligência
+- Personas.
+- Segmentos.
+- Análise de padrões.
+- Recomendações.
+- Motor de inteligência.
+
+### FASE 5 — Prospecção
+- Campanhas.
+- Estratégias.
+- Canais.
+- Resultados.
+
+### FASE 6 — Vendas
+- Funis.
+- Etapas.
+- Oportunidades.
+- Negociações.
+
+### FASE 7 — Comunicação
+- Scripts.
+- Objecções.
+- Respostas.
+- Histórico de interacções.
+
+### FASE 8 — Operações
+- Tarefas.
+- Agenda.
+- Produtos.
+- Serviços.
+- Propostas.
+- Vendas.
+- Pagamentos.
+
+### FASE 9 — Gestão e optimização
+- Dashboard completo.
+- Relatórios.
+- Notificações.
+- Auditoria.
+- Testes.
+- Optimização.
+
+---
+
+# 16. REGRAS DE QUALIDADE
+
+São obrigatórias as seguintes regras:
+
+1. Não criar funcionalidades apenas visuais.
+2. Não utilizar botões sem acção funcional.
+3. Não utilizar dados fictícios no ambiente de produção.
+4. Não duplicar lógica desnecessariamente.
+5. Não concentrar toda a lógica no frontend.
+6. Não ignorar segurança na base de dados.
+7. Não criar tabelas sem finalidade definida.
+8. Não implementar funcionalidades que dependam obrigatoriamente de IA externa.
+9. Não sacrificar a integridade dos dados pela rapidez de desenvolvimento.
+10. Testar cada módulo antes de avançar.
+11. Manter documentação técnica actualizada.
+12. Não substituir funcionalidades existentes sem necessidade.
+13. Não fazer alterações destrutivas na base de dados sem avaliar as dependências.
+14. Não considerar uma página concluída apenas porque está visualmente pronta.
+
+---
+
+# 17. PRIMEIRA TAREFA DA IA DE DESENVOLVIMENTO
+
+Antes de começar a programar, executa as seguintes tarefas:
+
+### PASSO 1
+Verifica o ambiente de desenvolvimento e identifica se já existe algum projecto iniciado.
+
+### PASSO 2
+Verifica se existe um projecto Supabase associado.
+
+Não assumes que existe. Caso não exista, prepara a integração e identifica o que será necessário configurar.
+
+### PASSO 3
+Analisa esta especificação e identifica eventuais conflitos, redundâncias ou lacunas técnicas.
+
+### PASSO 4
+Define a estrutura definitiva da base de dados, incluindo:
+- Campos.
+- Tipos.
+- Chaves primárias.
+- Chaves estrangeiras.
+- Índices.
+- Restrições.
+- Políticas RLS.
+
+### PASSO 5
+Apresenta a arquitectura final e o plano de implementação.
+
+### PASSO 6
+Depois de validar a arquitectura, inicia a FASE 1.
+
+Não tentes desenvolver todos os módulos simultaneamente.
+
+Constrói uma fundação funcional, testa-a e documenta o resultado.
+
+---
+
+# 18. CRITÉRIO DE CONCLUSÃO DO PRODUTO
+
+O CRM só será considerado funcional quando o utilizador conseguir executar um fluxo comercial completo:
+
+1. Configurar o seu negócio.
+2. Cadastrar produtos e serviços.
+3. Registar empresas e contactos.
+4. Transformar contactos em leads.
+5. Qualificar potenciais compradores.
+6. Consultar pontuações e recomendações.
+7. Criar personas e segmentos.
+8. Organizar campanhas de prospecção.
+9. Criar oportunidades.
+10. Acompanhar oportunidades nos funis.
+11. Consultar scripts e gerir objecções.
+12. Criar e enviar propostas.
+13. Registar vendas.
+14. Acompanhar pagamentos.
+15. Consultar resultados e relatórios.
+16. Utilizar os resultados para melhorar as próximas estratégias comerciais.
+
+---
+
+# 19. DIRECÇÃO FINAL DO PRODUTO
+
+Não construir um CRM genérico.
+
+Construir um sistema de inteligência comercial que ajude o utilizador a compreender o mercado, encontrar compradores, preparar abordagens, gerir negociações e aumentar a eficiência das vendas.
+
+O produto deverá ser profissional, intuitivo, modular, escalável e independente de serviços obrigatórios de inteligência artificial.
+
+A prioridade é entregar funcionalidades reais, dados consistentes, segurança e uma experiência de utilização excelente.
+
+**COMEÇA PELA ANÁLISE DO AMBIENTE, VALIDA A ARQUITECTURA E DESENVOLVE INCREMENTALMENTE.**
