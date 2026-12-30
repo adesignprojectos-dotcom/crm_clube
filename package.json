@@ -7,7 +7,7 @@
     "dev": "tsx server.ts",
     "start": "tsx server.ts",
     "build": "vite build",
-    "test": "tsx --test src/modules/attendance/rules.test.ts src/modules/intelligence/engine.test.ts src/modules/partners/rules.test.ts src/services/db/datasetAccess.test.ts src/services/notifications/reminderRules.test.ts src/types/moduleRouting.test.ts src/lib/rbac.test.ts src/lib/contactImport.test.ts src/lib/scriptImport.test.ts",
+    "test": "tsx --test src/modules/attendance/rules.test.ts src/modules/intelligence/engine.test.ts src/modules/partners/rules.test.ts src/services/db/datasetAccess.test.ts src/services/notifications/reminderRules.test.ts src/types/moduleRouting.test.ts src/lib/rbac.test.ts src/lib/contactImport.test.ts src/lib/contactDocumentImport.test.ts src/lib/scriptImport.test.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"

@@ -94,12 +94,26 @@ const TABLE_FIELD_TOKENS: Array<[TableField, string[]]> = [
   ['joinedAt', ['inscricao', 'inscri', 'joined', 'registo']],
 ];
 
+/**
+ * O token tem de começar uma palavra na célula ("Telefone", "Tel.", "E-mail")
+ * — nunca no meio de outra ("wate**la**" ou "Marcelo" não são cabeçalhos).
+ */
+function cellHasToken(cell: string, token: string): boolean {
+  let index = cell.indexOf(token);
+  while (index >= 0) {
+    const before = index === 0 ? '' : cell[index - 1];
+    if (!before || !/[a-z0-9]/.test(before)) return true;
+    index = cell.indexOf(token, index + 1);
+  }
+  return false;
+}
+
 function mapHeaderCells(cells: string[]): Partial<Record<TableField, number>> {
   const headers = cells.map(normalizeHeaderCell);
   const used = new Set<number>();
   const map: Partial<Record<TableField, number>> = {};
   for (const [field, tokens] of TABLE_FIELD_TOKENS) {
-    const idx = headers.findIndex((h, i) => !used.has(i) && tokens.some((t) => h.includes(t)));
+    const idx = headers.findIndex((h, i) => !used.has(i) && tokens.some((t) => cellHasToken(h, t)));
     if (idx >= 0) {
       map[field] = idx;
       used.add(idx);
@@ -168,6 +182,25 @@ function detectDelimiter(line: string): Delimiter | null {
   return null;
 }
 
+/**
+ * Uma linha só interrompe a leitura se for mesmo um novo cabeçalho: tem de
+ * mapear identidade nas MESMAS colunas do cabeçalho original. Uma linha de
+ * dados com um nome tipo "Telmo" ou "watela" nunca cumpre esta condição.
+ */
+function isRepeatedHeaderRow(
+  cells: string[],
+  original: Partial<Record<TableField, number>>
+): boolean {
+  const next = mapHeaderCells(cells);
+  const identityFields: TableField[] = ['email', 'phone', 'whatsapp'];
+  const mapped = identityFields.filter((field) => next[field] !== undefined);
+  if (mapped.length < 2) return false;
+  const aligned = identityFields.every(
+    (field) => original[field] === undefined || next[field] === original[field]
+  );
+  return aligned && (next.fullName !== undefined || next.email !== undefined);
+}
+
 function parseDelimitedTable(lines: string[], sourceLabel: string): ImportedContact[] {
   for (let i = 0; i < lines.length; i += 1) {
     const delimiter = detectDelimiter(lines[i]);
@@ -183,10 +216,12 @@ function parseDelimitedTable(lines: string[], sourceLabel: string): ImportedCont
     const rows: ImportedContact[] = [];
     for (let j = i + 1; j < lines.length; j += 1) {
       const cells = splitLine(lines[j], delimiter);
-      if (cells.length < 2) break;
+      // Linha curta (nota, total, texto solto): ignora em vez de parar a leitura.
+      if (cells.length < 2) continue;
       if (isMarkdownSeparatorRow(cells)) continue;
-      const nextHeader = mapHeaderCells(cells);
-      if ((nextHeader.fullName !== undefined || nextHeader.email !== undefined) && nextHeader.email !== undefined && nextHeader.phone !== undefined) break;
+      // Para só se for mesmo outro cabeçalho (mesmas colunas de identidade) —
+      // nunca por uma linha de dados que pareça conter palavras de cabeçalho.
+      if (isRepeatedHeaderRow(cells, col)) break;
       const pick = (field: TableField) => (col[field] !== undefined ? cells[col[field] as number] || '' : '');
       const fullName = hasName ? pick('fullName') : cells[0] || '';
       if (!fullName) continue;

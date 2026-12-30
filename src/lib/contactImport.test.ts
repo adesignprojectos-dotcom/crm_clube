@@ -29,6 +29,40 @@ test('encontra contactos já cadastrados por email, telefone ou whatsapp', () =>
   assert.equal(findExistingContact({ email: '', phone: '', whatsapp: '' }, base), null, 'sem identidade não compara');
 });
 
+test('telefone com ou sem código do país (+244 / 00244 / 0 inicial) é a mesma identidade', () => {
+  assert.equal(findExistingContact({ phone: '923 111 222' }, base)?.id, 'c1', 'sem +244');
+  assert.equal(findExistingContact({ phone: '00244 923111222' }, base)?.id, 'c1', '00244');
+  assert.equal(findExistingContact({ phone: '923111222' }, [{ id: 'c9', phone: '0923111222' }])?.id, 'c9', '0 inicial na base');
+  assert.equal(findExistingContact({ phone: '911222333' }, base), null, 'números distintos continuam distintos');
+});
+
+test('cai para o nome completo quando a identidade não coincide ou falta', () => {
+  assert.equal(findExistingContact({ fullName: 'Ana Silva' }, [{ id: 'n1', fullName: 'ana  silva' }])?.id, 'n1');
+  assert.equal(findExistingContact({ fullName: 'Jose Eduardo' }, [{ id: 'n2', fullName: 'José Eduardo' }])?.id, 'n2', 'sem acentos');
+  assert.equal(
+    findExistingContact({ fullName: 'José Eduardo.', phone: '+244 900000001' }, [{ id: 'n3', fullName: 'José Eduardo', phone: '911111111' }])?.id,
+    'n3',
+    'nome igual com contactos divergentes'
+  );
+  assert.equal(findExistingContact({ fullName: 'Ana' }, [{ id: 'n4', fullName: 'Ana' }]), null, 'nome demasiado curto não conta');
+  assert.equal(findExistingContact({ fullName: 'Zé Novo' }, base), null, 'nome ausente da base não inventa correspondência');
+});
+
+test('linhas repetidas por nome dentro da mesma lista são repetidos, não novos', () => {
+  const preview = previewImportRows(
+    [
+      { fullName: 'Carla Dias', phone: '911000222' },
+      { fullName: 'carla  dias', phone: '999888777' },
+      { fullName: 'Ana Silva', email: 'ana@empresa.ao' },
+    ],
+    base,
+    500
+  );
+  assert.equal(preview.fresh.map((r) => r.fullName).join(','), 'Carla Dias', 'só a primeira ocorrência é nova');
+  assert.equal(preview.repeated.length, 1, 'mesmo nome na lista = repetido');
+  assert.equal(preview.registered.length, 1, 'Ana Silva continua a ser detectada por email');
+});
+
 test('pré-análise separa novos, já cadastrados, repetidos e fora do limite', () => {
   const rows: ImportRow[] = [
     { fullName: 'Ana Silva', email: 'ana@empresa.ao' },
